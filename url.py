@@ -1,0 +1,7 @@
+class Url:
+
+    BASE_URL = "https://stellarburgers.education-services.ru/"
+    LOGIN_URL = "https://stellarburgers.education-services.ru/login"
+    REGISTER_URL = "https://stellarburgers.education-services.ru/register"
+    FORGOT_PASSWORD_URL = "https://stellarburgers.education-services.ru/forgot-password"
+    ACCOUNT_PROFILE_URL = "https://stellarburgers.education-services.ru/login"
