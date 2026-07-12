@@ -1,38 +1,32 @@
-import time
 from selenium import webdriver
 
-import locators
+from locators import Locators
 
-BASE_URL = "https://stellarburgers.education-services.ru/"
+from url import Url
 
-def test_switch_to_buns_section():
-    driver = webdriver.Chrome()
-    driver.get(BASE_URL)
-    driver.find_element(*locators.CONSTRUCTOR_SAUCES_TAB).click()
-    time.sleep(1)
-    driver.find_element(*locators.CONSTRUCTOR_BUNS_TAB).click()
-    time.sleep(1)
-    assert driver.find_element(*locators.CONSTRUCTOR_BUNS_TITLE).is_displayed()
-    driver.quit()
+class TestConstructor:
 
-test_switch_to_buns_section()
+    def test_switch_to_buns_section(self):
+        driver = webdriver.Chrome()
+        driver.get(Url.BASE_URL)
+        driver.implicitly_wait(3)
+        driver.find_element(*Locators.CONSTRUCTOR_SAUCES_TAB).click()
+        driver.find_element(*Locators.CONSTRUCTOR_BUNS_TAB).click()
+        assert driver.find_element(*Locators.CONSTRUCTOR_BUNS_TITLE).is_displayed()
+        driver.quit()
 
-def test_switch_to_sauces_section():
-    driver = webdriver.Chrome()
-    driver.get(BASE_URL)
-    driver.find_element(*locators.CONSTRUCTOR_SAUCES_TAB).click()
-    time.sleep(1)
-    assert driver.find_element(*locators.CONSTRUCTOR_SAUCES_TITLE).is_displayed()
-    driver.quit()
+    def test_switch_to_sauces_section(self):
+        driver = webdriver.Chrome()
+        driver.get(Url.BASE_URL)
+        driver.implicitly_wait(3)
+        driver.find_element(*Locators.CONSTRUCTOR_SAUCES_TAB).click()
+        assert driver.find_element(*Locators.CONSTRUCTOR_SAUCES_TITLE).is_displayed()
+        driver.quit()
 
-test_switch_to_sauces_section()
-
-def test_switch_to_fillings_section():
-    driver = webdriver.Chrome()
-    driver.get(BASE_URL)
-    driver.find_element(*locators.CONSTRUCTOR_FILLINGS_TAB).click()
-    time.sleep(1)
-    assert driver.find_element(*locators.CONSTRUCTOR_FILLINGS_TITLE).is_displayed()
-    driver.quit()
-
-test_switch_to_fillings_section()
+    def test_switch_to_fillings_section(self):
+        driver = webdriver.Chrome()
+        driver.get(Url.BASE_URL)
+        driver.implicitly_wait(3)
+        driver.find_element(*Locators.CONSTRUCTOR_FILLINGS_TAB).click()
+        assert driver.find_element(*Locators.CONSTRUCTOR_FILLINGS_TITLE).is_displayed()
+        driver.quit()
